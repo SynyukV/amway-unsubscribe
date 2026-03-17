@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підприємець Amway - Відписка</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 { color: #2c3e50; font-size: 24px; margin-bottom: 10px; }
+        .subtitle { color: #7f8c8d; font-size: 16px; margin-bottom: 30px; line-height: 1.5; }
+        input[type="email"] {
+            width: 100%; padding: 12px; margin-bottom: 20px;
+            border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; font-size: 16px;
+        }
+        button {
+            width: 100%; padding: 12px; background-color: #e74c3c;
+            color: white; border: none; border-radius: 5px; font-size: 16px;
+            cursor: pointer; transition: background 0.3s;
+        }
+        button:hover { background-color: #c0392b; }
+        .message { margin-top: 20px; font-size: 14px; }
+        .success { color: green; }
+        
+        /* Приховуємо форму після відправки для кращого вигляду, якщо потрібно */
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Підприємець Amway</h1>
+        
+        <p class="subtitle">
+            Нам дуже шкода, що Ви йдете.<br>
+            Ми цінували Вашу участь і сподіваємось, що наші шляхи ще перетнуться.
+        </p>
+
+        <!-- 
+           ВАЖЛИВО: Вставте сюди ваш URL з Apps Script замість # 
+           Наприклад: action="https://script.google.com/macros/s/ВАШ_КОД/exec"
+        -->
+        <form id="unsubscribeForm" action="https://script.google.com/macros/s/AKfycbx635pjVBkCL82BoIUreiKp9WhAyGf6fpe6OE8fWg33E8WU52WoAUA4NOtgyZDsUF0Q/exec" method="POST">
+            <input type="email" name="email" placeholder="Введіть вашу електронну пошту" required>
+            <button type="submit">Відписатися від розсилки</button>
+        </form>
+
+        {% if message %}
+            <p class="message success">{{ message }}</p>
+        {% endif %}
+    </div>
+
+    <script>
+        // Невеликий скрипт, щоб обробити відповідь від Apps Script без перезавантаження сторінки
+        const form = document.getElementById('unsubscribeForm');
+        if(form) {
+            form.addEventListener('submit', function(e) {
+                // Якщо ви хочете залишатися на сторінці Flask, а не переходити на сторінку Google
+                // Ми використовуємо fetch, але Apps Script іноді блокує CORS.
+                // Найнадійніший варіант без CORS проблем - дозволити формі зробити звичайний POST.
+                // Але щоб повернути користувача назад, можна використати трюк з target="_blank" 
+                // або просто залишити як є (перехід на сторінку відповіді Google).
+                
+                // Для простоти залишаємо стандартну поведінку форми.
+                // Apps Script поверне текст "Success", браузер покаже його на білому екрані.
+                // Щоб уникнути цього, краще змінити дію скрипта Apps Script на редірект.
+            });
+        }
+    </script>
+</body>
+</html>
